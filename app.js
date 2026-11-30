@@ -67,8 +67,18 @@ async function startQuiz(t,sec){
     mode=$("#quizMode").value||"teach";
     const courseCode=COURSE_PATH_TO_CODE[activeCourse];
     if(!courseCode)throw new Error("No active course is selected. Choose an enrolled course first.");
+    // A direct call such as startQuiz('standards', section) takes priority;
+    // otherwise use the track selected in the Practice Exam dropdown.
+    const selectedTrack=(t&&t!=="mixed")?t:($("#quizTrack")?.value||"mixed");
+    const allowedTracks=["standards","grammar","usage","punctuation","written","challenge"];
+    if(selectedTrack!=="mixed"&&selectedTrack!=="weakness"&&!allowedTracks.includes(selectedTrack)){
+      throw new Error("Invalid question track selected.");
+    }
     const requested=sec?50:Math.min(50,Math.max(1,Number($("#quizCount").value||10)));
-    const data=await quizRequest({action:"start",course_code:courseCode,mode,count:requested});
+    const payload={action:"start",course_code:courseCode,mode,count:requested};
+    if(selectedTrack!=="mixed"&&selectedTrack!=="weakness")payload.track=selectedTrack;
+    if(sec)payload.section=String(sec);
+    const data=await quizRequest(payload);
     if(!data.session_id||!data.question)throw new Error("The quiz service returned an incomplete session.");
     quizSessionId=data.session_id;current=[data.question];idx=0;answers=[];
     $("#quizSetup").classList.add("hidden");$("#quizResults").classList.add("hidden");$("#quizRun").classList.remove("hidden");renderQuestion();
