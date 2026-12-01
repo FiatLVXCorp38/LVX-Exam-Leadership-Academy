@@ -1,0 +1,129 @@
+{
+  "course_code": "POLICE_ENTRY",
+  "course_title": "Police Officer Entry — NYS Entry-Level Law Enforcement Officer Series",
+  "audience": "Police Officer, Patrol Officer, and Deputy Sheriff candidates in local jurisdictions; other titles may use the same series guide where applicable.",
+  "source_basis": "NYS Department of Civil Service, Test Guide for the Entry-Level Law Enforcement Officer Series, content updated 2025.",
+  "important_scope_note": "The examination announcement for the specific title controls which subject areas are tested. The official guide states that no specialized law-enforcement knowledge is required for these multiple-choice questions. Situational Judgment is described separately and is not included in the 30-question practice test score table.",
+  "modules": [
+    {
+      "code": "LANGUAGE_FLUENCY",
+      "title": "Language Fluency",
+      "objective": "Read, understand, and present a clear and accurate summary; identify spelling, grammatical, and punctuation errors.",
+      "lessons": [
+        "Identify the essential facts before looking at answer choices.",
+        "Separate confirmed facts from assumptions, suspicions, and opinions.",
+        "Choose the summary that preserves all important facts without adding unsupported conclusions.",
+        "For error identification, inspect spelling, subject–verb agreement, verb tense, pronouns, punctuation, and sentence structure."
+      ],
+      "method": "Read the passage once for meaning. On a second pass, mark who, what, when, where, and what is known versus suspected. Compare each answer against those facts."
+    },
+    {
+      "code": "INFORMATION_ORDERING",
+      "title": "Information Ordering and Language Sequencing",
+      "objective": "Identify the sequence or order of events and organize information to fit a timeline.",
+      "lessons": [
+        "Extract every explicit time reference.",
+        "Place events in chronological order; distinguish event time from the time someone reported or recalled it.",
+        "Use words such as before, after, during, until, and later carefully.",
+        "Do not infer an exact time when the passage only establishes a relative sequence."
+      ],
+      "method": "Build a short timeline from the passage, then test each answer against it."
+    },
+    {
+      "code": "PROBLEM_SENSITIVITY",
+      "title": "Problem Sensitivity and Reasoning",
+      "objective": "Apply information provided in rules, policies, regulations, or scenario statements to identify a problem and select a supported response.",
+      "lessons": [
+        "Read the question first to identify the issue being tested.",
+        "Locate the exact rule or fact that governs the situation.",
+        "Match each condition in the rule to facts in the scenario.",
+        "Use only the information supplied; do not substitute outside assumptions or personal law-enforcement experience.",
+        "Eliminate choices that add facts, skip a required condition, or go beyond the supplied rule."
+      ],
+      "method": "Rule → conditions → scenario facts → supported action. Explain why each rejected choice is unsupported."
+    },
+    {
+      "code": "SELECTIVE_ATTENTION",
+      "title": "Selective Attention",
+      "objective": "Maintain focus on important details while completing repetitive tasks; identify an exact matching sequence of letters, symbols, and/or numbers.",
+      "lessons": [
+        "Compare sequences character by character rather than relying on overall appearance.",
+        "Check the beginning and ending first to eliminate obvious mismatches.",
+        "Watch for visually similar characters such as 0/O, 1/I, and lowercase/uppercase letters.",
+        "Keep your place by comparing in short groups, then verify the entire sequence."
+      ],
+      "method": "Scan left to right in fixed-size groups. Mark the first mismatch; do not assume a nearly identical string is correct."
+    },
+    {
+      "code": "VISUALIZATION",
+      "title": "Visualization",
+      "objective": "Imagine how an image or its parts look when moved, altered, or rearranged; identify the identical underlying structure.",
+      "lessons": [
+        "Compare large structural features first, then smaller details.",
+        "For face-comparison tasks, compare head shape, jawline, cheeks, eyes, nose, and lips.",
+        "Ignore changes that the test directions say are irrelevant, such as disguise, hairstyle, angle, or color/shadow effects.",
+        "Do not choose a merely similar image; the task asks for the identical structure."
+      ],
+      "method": "Use a consistent feature checklist and eliminate candidates as soon as a structural feature differs."
+    },
+    {
+      "code": "SPATIAL_ORIENTATION",
+      "title": "Spatial Orientation",
+      "objective": "Use a map to determine how to move from one point to another using the shortest route.",
+      "lessons": [
+        "Establish north, south, east, and west from the compass on the map, especially if the map is rotated.",
+        "Mark the starting point and destination.",
+        "Trace each route in order, checking every street connection and turn.",
+        "Eliminate routes that travel in the wrong direction, make impossible turns, or fail to reach the destination.",
+        "Compare the remaining valid routes for least distance; account for road closures when stated."
+      ],
+      "method": "Orient → mark start/end → trace → verify connections → compare distance."
+    },
+    {
+      "code": "SITUATIONAL_JUDGMENT",
+      "title": "Situational Judgment",
+      "objective": "Rate the effectiveness of each response to a work-related challenge.",
+      "lessons": [
+        "Rate each response independently; the same rating may be used more than once.",
+        "Very Ineffective: does not address the situation and may create additional problems or make it worse.",
+        "Ineffective: does not adequately address the situation.",
+        "Effective: adequately addresses the situation.",
+        "Very Effective: addresses the situation in a superior manner.",
+        "Judge the response against the facts and task presented; the guide states that specialized law-enforcement knowledge is not required."
+      ],
+      "method": "Identify the actual problem and urgency. Evaluate whether the response addresses it, is proportionate, and avoids making matters worse. Rate each response separately."
+    }
+  ],
+  "learning_engine": {
+    "study_area": "Seven modules with explanations and methods.",
+    "practice_exam": "Subject-specific or mixed drills from the Police Entry question bank.",
+    "weakness_exam": "Prioritize previously missed Police Entry questions only.",
+    "learn_from_errors": "Show the correct answer and why; do not show the entire bank before a drill.",
+    "study_planner": "Daily practice plan by module.",
+    "progress_review": "Track accuracy by the seven subject areas."
+  },
+  "recommended_study_sequence": [
+    "LANGUAGE_FLUENCY",
+    "INFORMATION_ORDERING",
+    "PROBLEM_SENSITIVITY",
+    "SELECTIVE_ATTENTION",
+    "VISUALIZATION",
+    "SPATIAL_ORIENTATION",
+    "SITUATIONAL_JUDGMENT"
+  ],
+  "practice_test_note": "The official guide's practice test contains 30 questions across six areas: five each in Language Fluency, Information Ordering, Problem Sensitivity, Selective Attention, Visualization, and Spatial Orientation. Situational Judgment is explained separately. LVX questions in this package are original practice questions, not copied official test items.",
+  "question_bank": {
+    "total_questions": 70,
+    "distribution": {
+      "LANGUAGE_FLUENCY": 15,
+      "INFORMATION_ORDERING": 10,
+      "PROBLEM_SENSITIVITY": 10,
+      "SELECTIVE_ATTENTION": 10,
+      "VISUALIZATION": 10,
+      "SPATIAL_ORIENTATION": 10,
+      "SITUATIONAL_JUDGMENT": 5
+    },
+    "source_type": "original_LVX_practice",
+    "note": "The examination announcement determines which subject areas apply."
+  }
+}

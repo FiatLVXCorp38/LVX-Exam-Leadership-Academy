@@ -1,0 +1,1192 @@
+[
+  {
+    "question_code": "LF01",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "A witness says a dark sedan stopped outside the store at 8:10 p.m. The driver entered the store, spoke briefly with the clerk, and left. The witness could not identify the driver. Which summary is most accurate?",
+    "options": [
+      "A witness reported that an unidentified driver of a dark sedan entered the store at 8:10 p.m., spoke briefly with the clerk, and left.",
+      "A witness identified the driver of a dark sedan who entered the store and spoke with the clerk.",
+      "A witness reported that a suspect robbed the store at 8:10 p.m.",
+      "A witness saw a dark sedan outside the store after the driver was arrested."
+    ],
+    "correct_answer": 0,
+    "explanation": "The correct summary preserves the reported sequence and does not add an identification, crime, or arrest.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF02",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Which sentence is grammatically correct?",
+    "options": [
+      "The officers was assigned to the east sector.",
+      "The officers were assigned to the east sector.",
+      "The officers is assigned to the east sector.",
+      "The officers has been assigned to the east sector."
+    ],
+    "correct_answer": 1,
+    "explanation": "The plural subject officers takes the plural verb were.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF03",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "A report states that a caller heard glass break, looked outside, and saw a person running east. The caller did not see how the glass broke. Which statement is supported?",
+    "options": [
+      "The person broke the glass and ran east.",
+      "The caller saw the person break the glass.",
+      "The caller heard glass break and then saw a person running east.",
+      "The person entered the building and stole property."
+    ],
+    "correct_answer": 2,
+    "explanation": "The answer reports only what the caller heard and saw; it does not claim the caller witnessed the cause.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF04",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Choose the correctly punctuated sentence.",
+    "options": [
+      "The vehicle was blue, however the witness described a white roof.",
+      "The vehicle was blue; however, the witness described a white roof.",
+      "The vehicle was blue however; the witness described a white roof.",
+      "The vehicle was blue however, the witness described a white roof."
+    ],
+    "correct_answer": 1,
+    "explanation": "A semicolon can join independent clauses; however is followed by a comma.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF05",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Which word is spelled correctly?",
+    "options": [
+      "occurence",
+      "ocurrence",
+      "occurrence",
+      "occurance"
+    ],
+    "correct_answer": 2,
+    "explanation": "Occurrence is spelled with double c and double r.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO01",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "A store closes at 9:00 p.m. A clerk counts the register at 9:10 p.m. The alarm is set at 9:20 p.m. A manager arrives at 9:35 p.m. Which event happened second?",
+    "options": [
+      "The store closed.",
+      "The clerk counted the register.",
+      "The alarm was set.",
+      "The manager arrived."
+    ],
+    "correct_answer": 1,
+    "explanation": "The sequence is 9:00, 9:10, 9:20, then 9:35.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO02",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "A caller placed a report at 6:40 p.m. The dispatcher sent a unit at 6:44 p.m. The officer arrived at 6:52 p.m. The witness was interviewed at 7:05 p.m. How long after the report did the officer arrive?",
+    "options": [
+      "4 minutes",
+      "8 minutes",
+      "12 minutes",
+      "16 minutes"
+    ],
+    "correct_answer": 2,
+    "explanation": "6:52 minus 6:40 is 12 minutes.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO03",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "A person left work before visiting a pharmacy. After the pharmacy, the person went directly home. Which event occurred immediately before arriving home?",
+    "options": [
+      "Leaving work",
+      "Visiting the pharmacy",
+      "Calling a friend",
+      "Starting work"
+    ],
+    "correct_answer": 1,
+    "explanation": "The passage establishes the pharmacy visit as the event directly before going home.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO04",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "A report was submitted after the supervisor reviewed it. The review occurred after the officer completed the report. Which sequence is correct?",
+    "options": [
+      "Submit report → review → complete report",
+      "Review → submit report → complete report",
+      "Complete report → review → submit report",
+      "Complete report → submit report → review"
+    ],
+    "correct_answer": 2,
+    "explanation": "The stated dependencies establish completion first, review second, submission third.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO05",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "A meeting began at 10:15 a.m. The first presentation lasted 20 minutes. A 10-minute break followed. The second presentation began immediately after the break. At what time did the second presentation begin?",
+    "options": [
+      "10:35 a.m.",
+      "10:40 a.m.",
+      "10:45 a.m.",
+      "10:55 a.m."
+    ],
+    "correct_answer": 2,
+    "explanation": "The first presentation ended at 10:35; the 10-minute break ended at 10:45.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR01",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A written instruction says: 'If the building alarm sounds, employees must evacuate using the nearest safe exit and report to the assembly area.' The alarm sounds. Smoke is visible near the nearest exit, while another exit is clear. What action follows the instruction?",
+    "options": [
+      "Use the nearest exit even if smoke is present.",
+      "Use the nearest safe exit and report to the assembly area.",
+      "Remain at the desk until a supervisor arrives.",
+      "Use an elevator to reach the assembly area."
+    ],
+    "correct_answer": 1,
+    "explanation": "The rule specifies the nearest safe exit, not simply the nearest exit.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR02",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A policy excerpt says a request is complete only when both the signed form and identification copy are received. The file contains a signed form but no identification copy. What is the status under the excerpt?",
+    "options": [
+      "Complete, because the form is signed.",
+      "Complete, because one required item is present.",
+      "Incomplete, because one required item is missing.",
+      "Denied automatically."
+    ],
+    "correct_answer": 2,
+    "explanation": "Both items are required; the identification copy is absent. The excerpt does not say the request is automatically denied.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR03",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A schedule states that Room B is unavailable from 1:00 p.m. to 3:00 p.m. A meeting is scheduled there for 2:00 p.m. Which issue is established by the information?",
+    "options": [
+      "The meeting is scheduled during the unavailable period.",
+      "The meeting must be cancelled permanently.",
+      "Room A is also unavailable.",
+      "The meeting began before 1:00 p.m."
+    ],
+    "correct_answer": 0,
+    "explanation": "2:00 p.m. falls within the stated unavailable period; no other conclusion is supported.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR04",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A procedure states: 'When two records conflict, verify the original source before changing either record.' Two records show different dates. What is the best next step under the procedure?",
+    "options": [
+      "Change the newer record immediately.",
+      "Average the two dates.",
+      "Verify the original source before changing either record.",
+      "Delete both records."
+    ],
+    "correct_answer": 2,
+    "explanation": "The procedure expressly requires source verification before either record is changed.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR05",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A notice says applicants must submit the form by Friday at 5:00 p.m. An applicant submits it Friday at 4:45 p.m. Based only on the notice, which statement is correct?",
+    "options": [
+      "The form was submitted after the deadline.",
+      "The form was submitted before the deadline.",
+      "The form is automatically approved.",
+      "The deadline was Thursday."
+    ],
+    "correct_answer": 1,
+    "explanation": "4:45 p.m. is before 5:00 p.m. on Friday.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA01",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "Target sequence: 7K2M9P4R. Which choice is an exact match?",
+    "options": [
+      "7K2M9P4R",
+      "7K2N9P4R",
+      "7K2M9P4B",
+      "7KZM9P4R"
+    ],
+    "correct_answer": 0,
+    "explanation": "Only choice A matches every character in the same order.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA02",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "Target sequence: 0O1I-55B8. Which choice is an exact match?",
+    "options": [
+      "OO1I-55B8",
+      "0O1I-55B8",
+      "0OI1-55B8",
+      "0O1I-558B"
+    ],
+    "correct_answer": 1,
+    "explanation": "Check similar characters carefully: zero, capital O, one, and capital I are not interchangeable.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA03",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "Target sequence: AB-3391-XQ. Which choice differs from the target?",
+    "options": [
+      "AB-3391-XQ",
+      "AB-3391-XQ",
+      "AB-3931-XQ",
+      "AB-3391-XQ"
+    ],
+    "correct_answer": 2,
+    "explanation": "Choice C reverses the 3 and 9 positions in the numeric group.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA04",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "Target sequence: R4T8V2C6. Which choice is an exact match?",
+    "options": [
+      "R4T8V2G6",
+      "R4T8V2C6",
+      "R4T8VZC6",
+      "R4T8V2C8"
+    ],
+    "correct_answer": 1,
+    "explanation": "Choice B preserves all eight characters in the correct order.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA05",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "Target sequence: 91QW-7E2R. Which choice is an exact match?",
+    "options": [
+      "91QW-7E2R",
+      "91QW-7E2P",
+      "91QW-7E2R",
+      "91QW-7E2R"
+    ],
+    "correct_answer": 0,
+    "explanation": "Choice A is an exact match; compare the final character carefully.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VI01",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "A target shape has a square body, a small circle attached to its upper-left corner, and a triangle attached to its lower-right corner. Which description is identical?",
+    "options": [
+      "Square body; circle upper-left; triangle lower-right.",
+      "Square body; triangle upper-left; circle lower-right.",
+      "Rectangular body; circle upper-left; triangle lower-right.",
+      "Square body; circle upper-right; triangle lower-right."
+    ],
+    "correct_answer": 0,
+    "explanation": "All three structural features and their positions match only in choice A.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VI02",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "A symbol is rotated 180 degrees. Which feature remains in the same relative position after the rotation?",
+    "options": [
+      "A mark at the top-left moves to bottom-right.",
+      "A mark at the top-left remains top-left.",
+      "A mark at the top-right moves to bottom-right.",
+      "A mark at the bottom-left moves to top-left."
+    ],
+    "correct_answer": 0,
+    "explanation": "A 180-degree rotation maps each corner to its opposite corner.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VI03",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "A target has a wide base, narrow top, and one notch on the right side. Which change means the image is NOT identical?",
+    "options": [
+      "The image is shown at a smaller size.",
+      "The image is rotated but all features remain in the same structure.",
+      "The notch appears on the left side instead of the right.",
+      "The image is shown with a different background."
+    ],
+    "correct_answer": 2,
+    "explanation": "Moving the notch to the opposite side changes the structure.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VI04",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "When comparing two face images for identity, which approach best follows the guide's method?",
+    "options": [
+      "Compare only hairstyle and clothing.",
+      "Compare structural features such as head shape, jaw, cheeks, eyes, nose, and lips.",
+      "Use skin tone as the primary deciding factor.",
+      "Choose the face with the most similar expression, regardless of structure."
+    ],
+    "correct_answer": 1,
+    "explanation": "The guide recommends comparing facial structure and features, not disguises or irrelevant coloration.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VI05",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "A target arrangement has three bars: long horizontal at top, short vertical in the center, and medium horizontal at bottom. Which option changes the arrangement?",
+    "options": [
+      "Same three bars, same relative positions.",
+      "Same arrangement, reduced in overall size.",
+      "The center vertical bar is moved to the left edge.",
+      "Same arrangement, different background shade."
+    ],
+    "correct_answer": 2,
+    "explanation": "Moving the center bar changes the relative arrangement.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO01",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "A map compass shows north at the top. You face north and turn right. Which direction are you now facing?",
+    "options": [
+      "West",
+      "East",
+      "South",
+      "North"
+    ],
+    "correct_answer": 1,
+    "explanation": "Facing north, a right turn points east.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO02",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "A route begins at Point A. Travel east for two blocks, then north for one block. Where are you relative to the start?",
+    "options": [
+      "Northwest",
+      "Northeast",
+      "Southwest",
+      "Southeast"
+    ],
+    "correct_answer": 1,
+    "explanation": "The final position is east and north of the starting point.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO03",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "A map is rotated 90 degrees counter-clockwise on the page, but its compass rose is visible. What should you do before tracing a route?",
+    "options": [
+      "Assume the top of the page is north.",
+      "Ignore the compass rose.",
+      "Use the compass rose to establish actual north, south, east, and west.",
+      "Choose the route with the fewest turns without checking direction."
+    ],
+    "correct_answer": 2,
+    "explanation": "The compass rose establishes actual directions when a map is rotated.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO04",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "A route option reaches the destination but includes an unnecessary loop that returns to a previously visited intersection. Another valid route reaches the destination directly. Which is shorter in principle?",
+    "options": [
+      "The route with the loop.",
+      "The direct valid route.",
+      "Both must be equal.",
+      "The route with more turns."
+    ],
+    "correct_answer": 1,
+    "explanation": "An unnecessary loop adds distance; compare valid routes for the least distance.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO05",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "A road closure blocks the only eastbound segment on the direct route. What must you do when comparing routes?",
+    "options": [
+      "Ignore the closure because the direct route is shortest.",
+      "Use the blocked road anyway.",
+      "Exclude routes that require the closed segment and compare remaining valid routes.",
+      "Assume all roads are one-way."
+    ],
+    "correct_answer": 2,
+    "explanation": "The stated closure makes routes using that segment unavailable.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SJ01",
+    "course_code": "POLICE_ENTRY",
+    "category": "SITUATIONAL_JUDGMENT",
+    "question_type": "rating",
+    "question_text": "A task is urgent, can be completed safely by one employee, and no assistance is available. Rate this response: The employee begins the task promptly and completes it to the best of their ability.",
+    "options": [
+      "A. Very Ineffective",
+      "B. Ineffective",
+      "C. Effective",
+      "D. Very Effective"
+    ],
+    "correct_answer": 2,
+    "explanation": "Effective: the response addresses the urgent task and is consistent with the stated fact that it can be completed safely alone.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SJ02",
+    "course_code": "POLICE_ENTRY",
+    "category": "SITUATIONAL_JUDGMENT",
+    "question_type": "rating",
+    "question_text": "Using the same situation, rate this response: The employee ignores the task and leaves it for the next shift.",
+    "options": [
+      "A. Very Ineffective",
+      "B. Ineffective",
+      "C. Effective",
+      "D. Very Effective"
+    ],
+    "correct_answer": 0,
+    "explanation": "Very Ineffective: the response does not address the urgent task and may create additional problems.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SJ03",
+    "course_code": "POLICE_ENTRY",
+    "category": "SITUATIONAL_JUDGMENT",
+    "question_type": "rating",
+    "question_text": "A colleague gives you information that conflicts with a written schedule. Rate this response: You check the current schedule and clarify the discrepancy before acting.",
+    "options": [
+      "A. Very Ineffective",
+      "B. Ineffective",
+      "C. Effective",
+      "D. Very Effective"
+    ],
+    "correct_answer": 3,
+    "explanation": "Very Effective: the response verifies the controlling information before action.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SJ04",
+    "course_code": "POLICE_ENTRY",
+    "category": "SITUATIONAL_JUDGMENT",
+    "question_type": "rating",
+    "question_text": "A member of the public is upset and speaking loudly. Rate this response: You interrupt repeatedly and raise your voice to end the conversation quickly.",
+    "options": [
+      "A. Very Ineffective",
+      "B. Ineffective",
+      "C. Effective",
+      "D. Very Effective"
+    ],
+    "correct_answer": 0,
+    "explanation": "Very Ineffective: the response is likely to escalate rather than address the interaction.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SJ05",
+    "course_code": "POLICE_ENTRY",
+    "category": "SITUATIONAL_JUDGMENT",
+    "question_type": "rating",
+    "question_text": "You discover that a report contains a missing date. Rate this response: You identify the omission and follow the established process to have the record corrected.",
+    "options": [
+      "A. Very Ineffective",
+      "B. Ineffective",
+      "C. Effective",
+      "D. Very Effective"
+    ],
+    "correct_answer": 2,
+    "explanation": "Effective: it addresses the identified error through the established process without inventing an alternate procedure.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF06",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "A caller reports that a bicycle was left beside the east entrance at 7:00 a.m. At 9:00 a.m., the caller returned and it was gone. No one saw who took it. Which summary is most accurate?",
+    "options": [
+      "The caller reported that an unidentified person stole a bicycle from the east entrance sometime between 7:00 and 9:00 a.m.",
+      "A witness saw a person steal a bicycle at 9:00 a.m.",
+      "The bicycle was recovered at the east entrance.",
+      "The caller reported a bicycle theft at 7:00 p.m."
+    ],
+    "correct_answer": 0,
+    "explanation": "The best summary preserves the reported location and time window without inventing a witness or identifying a thief.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF07",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Read the statement: “The meeting was postponed because the building’s heating system failed.” Which conclusion is directly supported?",
+    "options": [
+      "The meeting was postponed because the building had no heat.",
+      "The meeting was canceled permanently.",
+      "The heating system failed during the meeting.",
+      "The building was closed for the entire week."
+    ],
+    "correct_answer": 0,
+    "explanation": "The sentence gives the heating failure as the reason for postponement; it does not establish any additional outcome.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF08",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Which sentence is grammatically correct?",
+    "options": [
+      "Each of the applicants have submitted an identification card.",
+      "Each of the applicants has submitted an identification card.",
+      "Each of the applicants were submitting an identification card.",
+      "Each of the applicants are submitting an identification card."
+    ],
+    "correct_answer": 1,
+    "explanation": "“Each” is singular, so it takes the singular verb “has.”",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF09",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Which sentence uses the apostrophe correctly?",
+    "options": [
+      "The officers report was filed before noon.",
+      "The officer’s report was filed before noon.",
+      "The officers’s report was filed before noon.",
+      "The officer report’s was filed before noon."
+    ],
+    "correct_answer": 1,
+    "explanation": "The apostrophe-s shows that the report belongs to one officer.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF10",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Choose the correctly spelled word to complete the sentence: The supervisor asked the employee to _____ the information in the report.",
+    "options": [
+      "verify",
+      "verrify",
+      "varify",
+      "verafy"
+    ],
+    "correct_answer": 0,
+    "explanation": "“Verify” is the correct spelling and means to confirm that information is accurate.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF11",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Which sentence is punctuated correctly?",
+    "options": [
+      "After reviewing the statement the investigator requested a copy.",
+      "After reviewing the statement, the investigator requested a copy.",
+      "After, reviewing the statement the investigator requested a copy.",
+      "After reviewing, the statement the investigator requested a copy."
+    ],
+    "correct_answer": 1,
+    "explanation": "A comma follows the introductory phrase “After reviewing the statement.”",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF12",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "A report states: “The vehicle was blue, had a damaged left taillight, and was last seen traveling north.” Which detail is NOT provided?",
+    "options": [
+      "The vehicle’s color",
+      "The condition of the left taillight",
+      "The direction of travel",
+      "The vehicle’s make"
+    ],
+    "correct_answer": 3,
+    "explanation": "The statement provides color, damage, and direction, but not the make.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF13",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Which option is the clearest and most direct revision of this sentence: “Due to the fact that the road was closed, the driver made a decision to use another route.”",
+    "options": [
+      "Because the road was closed, the driver chose another route.",
+      "The driver, due to the fact of closure, made a route decision.",
+      "A decision was made by the driver in regard to another route.",
+      "The road closure was the reason why the driver made a decision."
+    ],
+    "correct_answer": 0,
+    "explanation": "The revision removes wordiness while preserving the original meaning.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF14",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Choose the word that best completes the sentence: The two accounts were different; therefore, the investigator needed to _____ the conflicting details.",
+    "options": [
+      "reconcile",
+      "reconciliation",
+      "reconciled",
+      "reconciling"
+    ],
+    "correct_answer": 0,
+    "explanation": "The sentence requires a verb after “needed to”; “reconcile” is the correct form.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "LF15",
+    "course_code": "POLICE_ENTRY",
+    "category": "LANGUAGE_FLUENCY",
+    "question_type": "multiple_choice",
+    "question_text": "Read the statement: “The package was delivered to the front desk at 2:15 p.m. and signed for by the receptionist.” Which statement is supported?",
+    "options": [
+      "The receptionist signed for the package.",
+      "The receptionist opened the package.",
+      "The package contained documents.",
+      "The package was delivered to a residence."
+    ],
+    "correct_answer": 0,
+    "explanation": "Only the delivery location, time, and signature are stated.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO06",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "An event log lists: (1) the visitor signed in at 10:05; (2) the visitor presented identification at 10:02; (3) the visitor was escorted out at 10:40; (4) the visitor arrived at 10:00. Which is the correct chronological order?",
+    "options": [
+      "4, 2, 1, 3",
+      "2, 4, 1, 3",
+      "4, 1, 2, 3",
+      "1, 2, 4, 3"
+    ],
+    "correct_answer": 0,
+    "explanation": "Arrange the events by time: arrival, identification, sign-in, departure.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO07",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "A procedure requires these steps: verify the form is complete; receive the form; record the receipt; forward it for review. Which sequence follows the stated process?",
+    "options": [
+      "Receive, verify, record, forward",
+      "Verify, receive, forward, record",
+      "Record, receive, verify, forward",
+      "Forward, receive, record, verify"
+    ],
+    "correct_answer": 0,
+    "explanation": "The sequence follows the order in which the process is described.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO08",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "Four appointments are scheduled: Lee at 8:30, Ortiz at 9:15, Kim at 8:45, and Patel at 10:00. Who is scheduled third?",
+    "options": [
+      "Lee",
+      "Ortiz",
+      "Kim",
+      "Patel"
+    ],
+    "correct_answer": 1,
+    "explanation": "The chronological order is Lee, Kim, Ortiz, Patel; Ortiz is third.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO09",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "A delivery must be processed in this order: inspect the seal, compare the contents with the list, sign the receipt, store the items. What happens immediately before signing the receipt?",
+    "options": [
+      "Inspect the seal",
+      "Store the items",
+      "Compare the contents with the list",
+      "Prepare a new delivery"
+    ],
+    "correct_answer": 2,
+    "explanation": "Comparing the contents with the list is the step immediately before signing.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "IO10",
+    "course_code": "POLICE_ENTRY",
+    "category": "INFORMATION_ORDERING",
+    "question_type": "multiple_choice",
+    "question_text": "A person leaves home at 7:20 a.m., reaches the bus stop at 7:32 a.m., boards at 7:40 a.m., and arrives downtown at 8:05 a.m. How many minutes pass between reaching the bus stop and boarding?",
+    "options": [
+      "5 minutes",
+      "8 minutes",
+      "12 minutes",
+      "20 minutes"
+    ],
+    "correct_answer": 1,
+    "explanation": "From 7:32 to 7:40 is 8 minutes.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR06",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A written instruction says the office closes at 5:00 p.m. A posted notice says it closes at 4:30 p.m. What is the most reasonable next step?",
+    "options": [
+      "Assume the earlier time is correct without checking.",
+      "Ignore both notices.",
+      "Confirm the current closing time with an authoritative source.",
+      "Tell everyone the office closes at 6:00 p.m."
+    ],
+    "correct_answer": 2,
+    "explanation": "The information conflicts, so verify the current rule with an authoritative source before acting.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR07",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A report states that a person entered a room at 2:10 p.m. and left at 2:25 p.m. A separate note says the person was outside at 2:18 p.m. What should be recognized?",
+    "options": [
+      "The records contain a possible inconsistency that needs clarification.",
+      "The person was definitely in two places at once.",
+      "The first report must be false.",
+      "The time entries can be ignored."
+    ],
+    "correct_answer": 0,
+    "explanation": "The overlapping accounts create an apparent inconsistency; the facts should be clarified rather than assumed.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR08",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A form is missing a required signature. The deadline is later that day. What is the best response?",
+    "options": [
+      "Submit it as complete.",
+      "Identify the missing signature and follow the proper process to obtain it before submission.",
+      "Write another person’s name on the form.",
+      "Discard the form without telling anyone."
+    ],
+    "correct_answer": 1,
+    "explanation": "The omission should be corrected through the proper process before the form is submitted as complete.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR09",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A person gives two different dates for the same event. Which question would most directly help clarify the discrepancy?",
+    "options": [
+      "Why are you changing your story?",
+      "Can you explain which date is correct and what helps you recall it?",
+      "Would you agree that the first date is correct?",
+      "Can we leave the dates out?"
+    ],
+    "correct_answer": 1,
+    "explanation": "An open, neutral question seeks clarification without assuming dishonesty or suggesting an answer.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "PR10",
+    "course_code": "POLICE_ENTRY",
+    "category": "PROBLEM_SENSITIVITY",
+    "question_type": "multiple_choice",
+    "question_text": "A task has a fixed deadline. One required document has not arrived, and the person responsible cannot be reached. What is the most reasonable action?",
+    "options": [
+      "Pretend the document arrived.",
+      "Wait without taking any action.",
+      "Document the issue and follow the established escalation or contingency process.",
+      "Change the deadline yourself."
+    ],
+    "correct_answer": 2,
+    "explanation": "Documenting the obstacle and following the established process addresses the issue without falsifying or exceeding authority.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA06",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "A list contains the following reference codes: AB-417, AB-471, AB-417, AC-417, AB-417. How many entries exactly match AB-417?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct_answer": 2,
+    "explanation": "The exact code AB-417 appears in positions one, three, and five.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA07",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "Which item is different from the other three?",
+    "options": [
+      "KQ-5821",
+      "KQ-5821",
+      "KQ-5281",
+      "KQ-5821"
+    ],
+    "correct_answer": 2,
+    "explanation": "The third code has the digits 2 and 8 in a different order.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA08",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "A monitor must watch for the word “CLOSED” in a stream of status labels. Which label requires attention?",
+    "options": [
+      "CLOSE",
+      "CLOSED",
+      "CLOSER",
+      "CLOTHED"
+    ],
+    "correct_answer": 1,
+    "explanation": "Only “CLOSED” exactly matches the target word.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA09",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "A checklist requires a blue folder marked 26-B. Which item meets both requirements?",
+    "options": [
+      "Blue folder marked 26-B",
+      "Blue folder marked 26-D",
+      "Black folder marked 26-B",
+      "Blue folder marked 28-B"
+    ],
+    "correct_answer": 0,
+    "explanation": "The item must match both the specified color and the exact identifier.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SA10",
+    "course_code": "POLICE_ENTRY",
+    "category": "SELECTIVE_ATTENTION",
+    "question_type": "multiple_choice",
+    "question_text": "A sequence of numbers is shown: 63814, 63841, 63814, 68314, 63814. How many times does 63814 appear exactly?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correct_answer": 2,
+    "explanation": "The exact sequence appears three times; the other entries contain transposed digits.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VZ06",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "A square sheet of paper is folded in half from left to right. A small hole is punched through the folded sheet away from the fold. When the sheet is unfolded, how many holes are visible?",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "correct_answer": 1,
+    "explanation": "The punch passes through two layers, producing two symmetrically placed holes when unfolded.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VZ07",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "A cube is painted on all six outer faces and then cut into 27 equal smaller cubes (3 × 3 × 3). How many small cubes have paint on exactly three faces?",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "12"
+    ],
+    "correct_answer": 2,
+    "explanation": "Only the eight corner cubes have three painted faces.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VZ08",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "A rectangle is rotated one quarter-turn clockwise. Which dimension becomes vertical if the original longer side was horizontal?",
+    "options": [
+      "The original longer side",
+      "The original shorter side",
+      "Both sides remain horizontal",
+      "Neither side"
+    ],
+    "correct_answer": 0,
+    "explanation": "A quarter-turn rotates the original horizontal longer side into a vertical position.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VZ09",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "A large cube is made from 8 equal small cubes (2 × 2 × 2). How many small cubes are completely inside and have no painted outer face?",
+    "options": [
+      "0",
+      "1",
+      "4",
+      "8"
+    ],
+    "correct_answer": 0,
+    "explanation": "In a 2 × 2 × 2 cube, every small cube touches the exterior; none is fully internal.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "VZ10",
+    "course_code": "POLICE_ENTRY",
+    "category": "VISUALIZATION",
+    "question_type": "multiple_choice",
+    "question_text": "A symbol is reflected across a vertical mirror line. Which feature changes?",
+    "options": [
+      "Its top and bottom positions",
+      "Its left and right orientation",
+      "Its size",
+      "Its distance from the mirror line"
+    ],
+    "correct_answer": 1,
+    "explanation": "A vertical reflection reverses left and right while preserving size and top-bottom position.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO06",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "You face north. You turn right, then turn right again, then turn left. Which direction are you facing?",
+    "options": [
+      "North",
+      "East",
+      "South",
+      "West"
+    ],
+    "correct_answer": 1,
+    "explanation": "North → east → south → east.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO07",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "A person walks 3 blocks east, 2 blocks north, and 3 blocks west. Where is the person relative to the starting point?",
+    "options": [
+      "3 blocks north",
+      "2 blocks north",
+      "2 blocks south",
+      "At the starting point"
+    ],
+    "correct_answer": 1,
+    "explanation": "The east and west movements cancel; the remaining displacement is 2 blocks north.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO08",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "A building entrance is on the south side. You enter and walk straight toward the north wall. Which direction are you traveling?",
+    "options": [
+      "North",
+      "South",
+      "East",
+      "West"
+    ],
+    "correct_answer": 0,
+    "explanation": "Moving from the south entrance toward the opposite north wall is northward.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO09",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "You are facing west. You make a 90-degree clockwise turn. Which direction are you now facing?",
+    "options": [
+      "North",
+      "South",
+      "East",
+      "West"
+    ],
+    "correct_answer": 0,
+    "explanation": "A clockwise quarter-turn from west points north.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  },
+  {
+    "question_code": "SO10",
+    "course_code": "POLICE_ENTRY",
+    "category": "SPATIAL_ORIENTATION",
+    "question_type": "multiple_choice",
+    "question_text": "A map places the library east of the school and the park north of the library. In which direction is the park from the school?",
+    "options": [
+      "Southeast",
+      "Northeast",
+      "Southwest",
+      "Northwest"
+    ],
+    "correct_answer": 1,
+    "explanation": "From the school, travel east to the library and then north to the park: northeast overall.",
+    "source_type": "original_LVX_practice",
+    "active": true
+  }
+]
