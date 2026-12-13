@@ -58,7 +58,7 @@ if (!ENROLLED_PATHS.includes(activeCourse)) {
   if (activeCourse) localStorage.setItem('lvxCoursePath', activeCourse);
   else localStorage.removeItem('lvxCoursePath');
 }
-function renderLearning(){const g=$('#courseGrid');if(!g)return;g.innerHTML=AVAILABLE_COURSE_PATHS.map(x=>`<article class="course-card ${activeCourse===x.id?'selected':''}"><div class="tag">${x.tag}</div><h3>${x.title}</h3><p>${x.desc}</p><small>${x.focus}</small><button class="${activeCourse===x.id?'primary':'ghost'}" onclick="selectCourse('${x.id}')">${activeCourse===x.id?'Current learning path':'Select learning path'}</button></article>`).join('');$('#sourceLibrary').innerHTML=SOURCE_FILES.map(x=>`<a class="source-link" href="source-library/${encodeURIComponent(x[0])}" target="_blank" rel="noopener">${esc(x[0])}<small>${esc(x[1])}</small></a>`).join('')}
+function renderLearning(){const g=$('#courseGrid');if(!g)return;g.innerHTML=AVAILABLE_COURSE_PATHS.map(x=>`<article class="course-card ${activeCourse===x.id?'selected':''}"><div class="tag">${x.tag}</div><h3>${x.title}</h3><p>${x.desc}</p><small>${x.focus}</small><button class="${activeCourse===x.id?'primary':'ghost'}" onclick="selectCourse('${x.id}')">${activeCourse===x.id?'Current learning path':'Select learning path'}</button></article>`).join('')}
 function selectCourse(id) {
   if (!ENROLLED_PATHS.includes(id)) {
     alert('You are not enrolled in this course. Contact academy administration.');
@@ -77,6 +77,11 @@ const COURSE_PATH_TO_CODE={entry:"ENTRY",sergeant:"SERGEANT",lieutenant:"LIEUTEN
 function quizClient(){if(!window.lvxSupabase)throw new Error("Your secure quiz connection is not ready. Please sign in again.");return window.lvxSupabase}
 async function quizRequest(payload){const {data,error}=await quizClient().functions.invoke("lvx-quiz",{body:payload});if(error)throw new Error(error.message||"The quiz service could not be reached.");if(data?.error)throw new Error(data.error);return data}
 async function startQuiz(t,sec){
+  if(t==="mixed"){
+    show("quiz");
+    const trackSelect=$("#quizTrack");
+    if(trackSelect)trackSelect.value="mixed";
+  }
   if(quizBusy)return;quizBusy=true;
   try{
     mode=$("#quizMode").value||"teach";
