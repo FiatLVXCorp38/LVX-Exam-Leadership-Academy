@@ -21,21 +21,7 @@ const COURSE_PATHS=[
 {id:'captain',title:'Correction Captain — Promotional',tag:'FACILITY LEADERSHIP',desc:'Shared standards plus facility-wide supervision, policy implementation, operational planning, compliance, staffing, and performance oversight.',focus:'Facility operations • Policy • Compliance • Workforce leadership'},
 {id:'chief',title:'Correction Chief — Promotional',tag:'EXECUTIVE COMMAND',desc:'Shared standards plus strategic oversight, regulatory compliance, risk management, interagency coordination, policy governance, and organizational leadership.',focus:'Governance • Risk • Strategic planning • Regulatory oversight'}
 ];
-const SOURCE_FILES=[
-['Minimum Standards — Official Source Compilation.pdf','Primary regulation reference • 171-page standards compilation'],
-['NYS Civil Service — First Line Correction Supervisors Test Guide.pdf','Official test guide • written material, standards, supervision, emergencies'],
-['Rockland County — Correction Lieutenant Promotional Exam Announcement.pdf','Local exam announcement • qualifications and tested subject areas'],
-['Lieutenant Study Guide.pdf','Supplemental lieutenant preparation'],
-['Administrative Supervision — Booklet 18.pdf','Administrative supervision study material'],
-['How to Take a Written Civil Service Examination.pdf','General civil-service exam strategy'],
-['How to Take a Civil Service Examination — Supplement.pdf','Additional examination strategy'],
-['Understanding and Interpreting Written Material — Booklet 4.pdf','Reading comprehension practice'],
-['Preparing Written Material — Booklet 17.pdf','Paragraph organization and information presentation'],
-['Grammar, Usage and Punctuation — Booklet 5.pdf','Grammar and written communication practice'],
-['Minimum Standards — Cliff Notes.docx','Condensed standards review • verify against full source'],
-['Minimum Standards — Practice Questions.docx','Practice questions for minimum standards'],
-['Admissions and Supervision — Practice Questions.docx','Admission, supervision, and operational review']
-];
+
 const COURSE_CODE_TO_PATH = {
   ENTRY: 'entry',
   SERGEANT: 'sergeant',
@@ -72,44 +58,74 @@ function selectCourse(id) {
 
 function renderDash(){$("#stats").innerHTML=[[D.parts.length,"Regulatory Parts"],[D.sections.length,"Sections in source"],[P.answers.length,"Questions attempted"],[acc()+"%","Overall accuracy"]].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");$("#sectionCount").textContent=`${D.sections.length} sections • ${D.parts.length} Parts`;$("#continueList").innerHTML=`<div class="path-banner"><b>ACTIVE PATH:</b> ${esc(AVAILABLE_COURSE_PATHS.find(x=>x.id===activeCourse)?.title||"Correction Lieutenant — Promotional")}<br><small>${esc(AVAILABLE_COURSE_PATHS.find(x=>x.id===activeCourse)?.focus||"")}</small><br><button class="ghost" onclick="show('learning')">Change learning path</button></div>${ENROLLED_PATHS.length?`<div class="log-row"><b>Minimum Standards</b><small>${D.sections.length} sections available</small><button class="ghost" onclick="show('standards')">Open library</button></div>`:""}<div class="log-row"><b>Grammar & Written Material</b><small>Lessons, examples, and practice questions</small><button class="ghost" onclick="show('grammar')">Continue</button></div>${ENROLLED_PATHS.length?`<div class="log-row"><b>Numbers & Timeframes</b><small>${D.timeIndex.length} excerpts indexed for review</small><button class="ghost" onclick="show('numbers')">Review</button></div>`:""}`;let top=Object.entries(stats()).sort((a,b)=>b[1].w-a[1].w).slice(0,5);$("#weakTop").innerHTML=top.length?top.map(([k,v])=>`<div class="log-row"><b>${esc(k)}</b><small>${v.w} incorrect of ${v.n}</small><div class="bar"><span style="width:${100*v.w/v.n}%"></span></div></div>`).join(""):'<div class="empty">Complete practice questions to build your weakness profile.</div>'}
 let selectedPart=D.parts[0]?.number||"";function renderStandards(){$("#partFilter").innerHTML='<option value="">All Parts</option>'+D.parts.map(p=>`<option value="${p.number}">Part ${p.number} — ${esc(p.title)}</option>`).join("");$("#timePart").innerHTML=$("#partFilter").innerHTML;$("#partList").innerHTML=D.parts.map(p=>`<button class="part-btn ${p.number===selectedPart?"active":""}" onclick="selectPart('${p.number}')"><b>PART ${p.number}</b><small>${esc(p.title)}</small></button>`).join("");$("#partFilter").onchange=renderPartList;$("#standardSearch").oninput=renderPartList;renderPartList()}function selectPart(n){selectedPart=n;$("#partFilter").value=n;renderStandards()}function renderPartList(){let q=$("#standardSearch").value.toLowerCase(),p=$("#partFilter").value;let a=D.sections.filter(s=>(!p||s.part===p)&&(!q||`${s.part} ${s.partTitle} ${s.id} ${s.title} ${s.text}`.toLowerCase().includes(q)));$("#sectionList").innerHTML=a.map(s=>`<button class="section-btn" onclick="openSection('${s.id}')"><b>§ ${s.id} — ${esc(s.title)}</b><small>Part ${s.part} • ${esc(s.partTitle)}</small></button>`).join("")||'<div class="empty">No matching sections.</div>'}function openSection(id){let s=D.sections.find(x=>x.id===id);if(!s)return;$("#sectionList").innerHTML=`<div class="section-detail"><button class="ghost" onclick="renderPartList()">← Back</button><p class="eyebrow">PART ${s.part} • SECTION ${s.id}</p><h2>${esc(s.title)}</h2><p class="muted">${esc(s.partTitle)}</p><div class="source-text">${esc(s.text)}</div>${s.numericFacts.length?'<h3>Number / timeframe excerpts</h3>'+s.numericFacts.map(x=>`<div class="callout">${esc(x)}</div>`).join(""):""}<button class="primary" onclick="startQuiz('standards','${s.id}')">Practice available questions</button></div>`}function renderTimes(){let q=$("#timeSearch").value.toLowerCase(),p=$("#timePart").value,a=D.timeIndex.filter(x=>(!p||x.part===p)&&`${x.section} ${x.partTitle} ${x.sectionTitle} ${x.sourceText}`.toLowerCase().includes(q));$("#timeList").innerHTML=a.map(x=>`<div class="time-card"><small>PART ${x.part} • § ${x.section}</small><h3>${esc(x.sectionTitle)}</h3><p>${esc(x.sourceText)}</p><button class="ghost" onclick="show('standards');setTimeout(()=>openSection('${x.section}'),40)">Open full section</button></div>`).join("")||'<div class="empty">No matches.</div>'}function lessonCards(a,t){$(t).innerHTML=a.map(l=>`<article class="lesson"><h3>${esc(l.title)}</h3><ul>${l.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${l.example?`<div class="example"><b>Example:</b> ${esc(l.example)}</div>`:""}</article>`).join("")}function renderUsage(){let q=$("#usageSearch").value.toLowerCase();$("#usageContent").innerHTML=D.usagePairs.filter(p=>p.join(" ").toLowerCase().includes(q)).map(p=>`<div class="word-card"><b>${p.map(esc).join(" / ")}</b><p>${esc(p[p.length-1])}</p></div>`).join("")}
-let current=[],idx=0,answers=[],mode="teach",quizSessionId="",quizBusy=false;
+let current=[],idx=0,answers=[],mode="teach",quizSessionId="",quizBusy=false,quizLocalMode=false;
 const COURSE_PATH_TO_CODE={entry:"ENTRY",sergeant:"SERGEANT",lieutenant:"LIEUTENANT",captain:"CAPTAIN",chief:"CHIEF"};
 function quizClient(){if(!window.lvxSupabase)throw new Error("Your secure quiz connection is not ready. Please sign in again.");return window.lvxSupabase}
 async function quizRequest(payload){const {data,error}=await quizClient().functions.invoke("lvx-quiz",{body:payload});if(error)throw new Error(error.message||"The quiz service could not be reached.");if(data?.error)throw new Error(data.error);return data}
 async function startQuiz(t,sec){
-  if(t==="mixed"){
-    show("quiz");
-    const trackSelect=$("#quizTrack");
-    if(trackSelect)trackSelect.value="mixed";
-  }
-  if(quizBusy)return;quizBusy=true;
+  // Always move to the Practice Exam before starting, including calls from dashboard buttons.
+  show("quiz");
+  if(quizBusy)return;
+  quizBusy=true;
   try{
     mode=$("#quizMode").value||"teach";
     const courseCode=COURSE_PATH_TO_CODE[activeCourse];
     if(!courseCode)throw new Error("No active course is selected. Choose an enrolled course first.");
-    // A direct call such as startQuiz('standards', section) takes priority;
-    // otherwise use the track selected in the Practice Exam dropdown.
-    const selectedTrack=(t&&t!=="mixed")?t:($("#quizTrack")?.value||"mixed");
+
+    const trackSelect=$("#quizTrack");
+    if(t==="mixed"&&trackSelect)trackSelect.value="mixed";
+    const selectedTrack=(t&&t!=="mixed")?t:(trackSelect?.value||"mixed");
     const allowedTracks=["standards","grammar","usage","punctuation","written"];
     if(selectedTrack!=="mixed"&&selectedTrack!=="weakness"&&!allowedTracks.includes(selectedTrack)){
       throw new Error("Invalid question track selected.");
     }
+
     const requested=sec?50:Math.min(50,Math.max(1,Number($("#quizCount").value||10)));
     const payload={action:"start",course_code:courseCode,mode,count:requested};
+    let localPool=null;
+
     if(selectedTrack==="weakness"){
       const misses=buildWeaknessQueue(courseCode);
       if(!misses.length)throw new Error("No missed questions are available for this course yet. Complete a Teach as I Go drill first.");
       payload.question_ids=misses.slice(0,requested);
+      localPool=(D.questions||[]).filter(q=>misses.includes(String(q.id)));
     }else if(selectedTrack!=="mixed"){
       payload.track=selectedTrack;
+      localPool=(D.questions||[]).filter(q=>q.track===selectedTrack);
+    }else{
+      localPool=(D.questions||[]).filter(q=>q.track!=="challenge");
     }
-    if(sec)payload.section=String(sec);
-    const data=await quizRequest(payload);
-    if(!data.session_id||!data.question)throw new Error("The quiz service returned an incomplete session.");
-    quizSessionId=data.session_id;current=[data.question];idx=0;answers=[];
-    $("#quizSetup").classList.add("hidden");$("#quizResults").classList.add("hidden");$("#quizRun").classList.remove("hidden");renderQuestion();
-  }catch(error){alert(error.message||"Unable to start quiz.");}
-  finally{quizBusy=false;}
+    if(sec){
+      payload.section=String(sec);
+      localPool=(localPool||[]).filter(q=>String(q.section)===String(sec));
+    }
+
+    // Prefer the secure Supabase quiz session. If the function is unavailable,
+    // use the bundled question bank so the student can still complete a drill.
+    try{
+      const data=await quizRequest(payload);
+      if(!data.session_id||!data.question)throw new Error("The quiz service returned an incomplete session.");
+      quizLocalMode=false;
+      quizSessionId=data.session_id;
+      current=[data.question];
+    }catch(remoteError){
+      if(!localPool||!localPool.length)throw remoteError;
+      quizLocalMode=true;
+      quizSessionId="";
+      localPool=[...localPool].sort(()=>Math.random()-.5);
+      current=localPool.slice(0,requested);
+    }
+
+    idx=0;answers=[];
+    $("#quizSetup").classList.add("hidden");
+    $("#quizResults").classList.add("hidden");
+    $("#quizRun").classList.remove("hidden");
+    renderQuestion();
+  }catch(error){
+    alert(error.message||"Unable to start quiz.");
+  }finally{
+    quizBusy=false;
+  }
 }
 function renderQuestion(){
   if(idx>=current.length){finishQuiz();return;}
@@ -117,23 +133,47 @@ function renderQuestion(){
   $("#quizRun").innerHTML=`<div class="eyebrow">${String(q.track||"PRACTICE").toUpperCase()} • QUESTION ${idx+1}</div><div class="bar"><span style="width:${Math.min(100,idx/Math.max(1,idx+1)*100)}%"></span></div><div class="muted">${esc(q.topic||"")} ${q.section?"• § "+esc(q.section):""}</div><div class="question">${esc(q.prompt)}</div>${(q.choices||[]).map((c,i)=>`<button class="choice" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${esc(c)}</button>`).join("")}<div id="feedback"></div>`;
 }
 async function answerQuestion(n){
-  if(quizBusy)return;const q=current[idx];if(!q)return;quizBusy=true;
+  if(quizBusy)return;
+  const q=current[idx];
+  if(!q)return;
+  quizBusy=true;
   document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
   try{
-    const result=await quizRequest({action:"answer",session_id:quizSessionId,question_id:q.id,selected_index:n});
-    const isTeach=mode==="teach";
-    const correct=isTeach?Boolean(result.correct):null;
-    const record={id:q.id,course_code:COURSE_PATH_TO_CODE[activeCourse],topic:q.topic||"",track:q.track||"",section:q.section||"",prompt:q.prompt,selected:n,correct,explain:isTeach?(result.explanation||""):"",answer:isTeach?(result.correct_answer||""):"",date:new Date().toISOString()};
+    let correct=null,explanation="",correctAnswer="";
+    if(quizLocalMode){
+      correct=Number(n)===Number(q.answer);
+      explanation=q.explain||"";
+      correctAnswer=q.choices?.[Number(q.answer)]||"";
+    }else{
+      const result=await quizRequest({action:"answer",session_id:quizSessionId,question_id:q.id,selected_index:n});
+      correct=mode==="teach"?Boolean(result.correct):null;
+      explanation=result.explanation||"";
+      correctAnswer=result.correct_answer||"";
+      if(result.completed){
+        answers.push({id:q.id,course_code:COURSE_PATH_TO_CODE[activeCourse],topic:q.topic||"",track:q.track||"",section:q.section||"",prompt:q.prompt,selected:n,correct,explain:mode==="teach"?explanation:"",answer:mode==="teach"?correctAnswer:"",date:new Date().toISOString()});
+        finishQuiz();
+        return;
+      }
+      if(!result.next_question)throw new Error("The quiz service did not provide the next question.");
+      current.push(result.next_question);
+    }
+
+    const record={id:q.id,course_code:COURSE_PATH_TO_CODE[activeCourse],topic:q.topic||"",track:q.track||"",section:q.section||"",prompt:q.prompt,selected:n,correct:mode==="teach"?correct:correct,explain:mode==="teach"?explanation:"",answer:mode==="teach"?correctAnswer:"",date:new Date().toISOString()};
     answers.push(record);
-    if(result.completed){finishQuiz();return;}
-    if(!result.next_question)throw new Error("The quiz service did not provide the next question.");
-    current.push(result.next_question);
-    if(isTeach){
-      $("#feedback").innerHTML=`<div class="feedback"><b>${correct?"Correct.":"Review this one."}</b><p>${esc(result.explanation||"")}</p><p><b>Correct answer:</b> ${esc(result.correct_answer||"")}</p><button class="primary" onclick="nextQuestion()">Continue</button></div>`;
-      document.querySelectorAll(".choice").forEach((b,i)=>{if(i===n)b.classList.add(correct?"correct":"wrong");if(String(q.choices[i])===String(result.correct_answer))b.classList.add("correct");});
-    }else{idx++;renderQuestion();}
-  }catch(error){alert(error.message||"Your answer could not be submitted. Please try again.");document.querySelectorAll(".choice").forEach(b=>b.disabled=false);}
-  finally{quizBusy=false;}
+
+    if(mode==="teach"){
+      $("#feedback").innerHTML=`<div class="feedback"><b>${correct?"Correct.":"Review this one."}</b><p>${esc(explanation)}</p><p><b>Correct answer:</b> ${esc(correctAnswer)}</p><button class="primary" onclick="nextQuestion()">Continue</button></div>`;
+      document.querySelectorAll(".choice").forEach((b,i)=>{if(i===n)b.classList.add(correct?"correct":"wrong");if(String(q.choices[i])===String(correctAnswer))b.classList.add("correct");});
+    }else{
+      idx++;
+      renderQuestion();
+    }
+  }catch(error){
+    alert(error.message||"Your answer could not be submitted. Please try again.");
+    document.querySelectorAll(".choice").forEach(b=>b.disabled=false);
+  }finally{
+    quizBusy=false;
+  }
 }
 function nextQuestion(){idx++;renderQuestion();}
 function finishQuiz(){
