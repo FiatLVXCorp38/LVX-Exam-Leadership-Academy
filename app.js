@@ -58,7 +58,7 @@ function selectCourse(id) {
 
 function renderDash(){$("#stats").innerHTML=[[D.parts.length,"Regulatory Parts"],[D.sections.length,"Sections in source"],[P.answers.length,"Questions attempted"],[acc()+"%","Overall accuracy"]].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");$("#sectionCount").textContent=`${D.sections.length} sections • ${D.parts.length} Parts`;$("#continueList").innerHTML=`<div class="path-banner"><b>ACTIVE PATH:</b> ${esc(AVAILABLE_COURSE_PATHS.find(x=>x.id===activeCourse)?.title||"Correction Lieutenant — Promotional")}<br><small>${esc(AVAILABLE_COURSE_PATHS.find(x=>x.id===activeCourse)?.focus||"")}</small><br><button class="ghost" onclick="show('learning')">Change learning path</button></div>${ENROLLED_PATHS.length?`<div class="log-row"><b>Minimum Standards</b><small>${D.sections.length} sections available</small><button class="ghost" onclick="show('standards')">Open library</button></div>`:""}<div class="log-row"><b>Grammar & Written Material</b><small>Lessons, examples, and practice questions</small><button class="ghost" onclick="show('grammar')">Continue</button></div>${ENROLLED_PATHS.length?`<div class="log-row"><b>Numbers & Timeframes</b><small>${D.timeIndex.length} excerpts indexed for review</small><button class="ghost" onclick="show('numbers')">Review</button></div>`:""}`;let top=Object.entries(stats()).sort((a,b)=>b[1].w-a[1].w).slice(0,5);$("#weakTop").innerHTML=top.length?top.map(([k,v])=>`<div class="log-row"><b>${esc(k)}</b><small>${v.w} incorrect of ${v.n}</small><div class="bar"><span style="width:${100*v.w/v.n}%"></span></div></div>`).join(""):'<div class="empty">Complete practice questions to build your weakness profile.</div>'}
 let selectedPart=D.parts[0]?.number||"";function renderStandards(){$("#partFilter").innerHTML='<option value="">All Parts</option>'+D.parts.map(p=>`<option value="${p.number}">Part ${p.number} — ${esc(p.title)}</option>`).join("");$("#timePart").innerHTML=$("#partFilter").innerHTML;$("#partList").innerHTML=D.parts.map(p=>`<button class="part-btn ${p.number===selectedPart?"active":""}" onclick="selectPart('${p.number}')"><b>PART ${p.number}</b><small>${esc(p.title)}</small></button>`).join("");$("#partFilter").onchange=renderPartList;$("#standardSearch").oninput=renderPartList;renderPartList()}function selectPart(n){selectedPart=n;$("#partFilter").value=n;renderStandards()}function renderPartList(){let q=$("#standardSearch").value.toLowerCase(),p=$("#partFilter").value;let a=D.sections.filter(s=>(!p||s.part===p)&&(!q||`${s.part} ${s.partTitle} ${s.id} ${s.title} ${s.text}`.toLowerCase().includes(q)));$("#sectionList").innerHTML=a.map(s=>`<button class="section-btn" onclick="openSection('${s.id}')"><b>§ ${s.id} — ${esc(s.title)}</b><small>Part ${s.part} • ${esc(s.partTitle)}</small></button>`).join("")||'<div class="empty">No matching sections.</div>'}function openSection(id){let s=D.sections.find(x=>x.id===id);if(!s)return;$("#sectionList").innerHTML=`<div class="section-detail"><button class="ghost" onclick="renderPartList()">← Back</button><p class="eyebrow">PART ${s.part} • SECTION ${s.id}</p><h2>${esc(s.title)}</h2><p class="muted">${esc(s.partTitle)}</p><div class="source-text">${esc(s.text)}</div>${s.numericFacts.length?'<h3>Number / timeframe excerpts</h3>'+s.numericFacts.map(x=>`<div class="callout">${esc(x)}</div>`).join(""):""}<button class="primary" onclick="startQuiz('standards','${s.id}')">Practice available questions</button></div>`}function renderTimes(){let q=$("#timeSearch").value.toLowerCase(),p=$("#timePart").value,a=D.timeIndex.filter(x=>(!p||x.part===p)&&`${x.section} ${x.partTitle} ${x.sectionTitle} ${x.sourceText}`.toLowerCase().includes(q));$("#timeList").innerHTML=a.map(x=>`<div class="time-card"><small>PART ${x.part} • § ${x.section}</small><h3>${esc(x.sectionTitle)}</h3><p>${esc(x.sourceText)}</p><button class="ghost" onclick="show('standards');setTimeout(()=>openSection('${x.section}'),40)">Open full section</button></div>`).join("")||'<div class="empty">No matches.</div>'}function lessonCards(a,t){$(t).innerHTML=a.map(l=>`<article class="lesson"><h3>${esc(l.title)}</h3><ul>${l.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${l.example?`<div class="example"><b>Example:</b> ${esc(l.example)}</div>`:""}</article>`).join("")}function renderUsage(){let q=$("#usageSearch").value.toLowerCase();$("#usageContent").innerHTML=D.usagePairs.filter(p=>p.join(" ").toLowerCase().includes(q)).map(p=>`<div class="word-card"><b>${p.map(esc).join(" / ")}</b><p>${esc(p[p.length-1])}</p></div>`).join("")}
-let current=[],idx=0,answers=[],mode="teach",quizSessionId="",quizBusy=false,quizLocalMode=false;
+let current=[],idx=0,answers=[],mode="teach",quizSessionId="",quizBusy=false,quizLocalMode=false,currentChoiceOrder=[];
 const COURSE_PATH_TO_CODE={entry:"ENTRY",sergeant:"SERGEANT",lieutenant:"LIEUTENANT",captain:"CAPTAIN",chief:"CHIEF"};
 function quizClient(){if(!window.lvxSupabase)throw new Error("Your secure quiz connection is not ready. Please sign in again.");return window.lvxSupabase}
 async function quizRequest(payload){const {data,error}=await quizClient().functions.invoke("lvx-quiz",{body:payload});if(error)throw new Error(error.message||"The quiz service could not be reached.");if(data?.error)throw new Error(data.error);return data}
@@ -129,28 +129,35 @@ async function startQuiz(t,sec){
 }
 function renderQuestion(){
   if(idx>=current.length){finishQuiz();return;}
+  // Remove focus from the prior response so no choice appears preselected on the next item.
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   const q=current[idx];
-  $("#quizRun").innerHTML=`<div class="eyebrow">${String(q.track||"PRACTICE").toUpperCase()} • QUESTION ${idx+1}</div><div class="bar"><span style="width:${Math.min(100,idx/Math.max(1,idx+1)*100)}%"></span></div><div class="muted">${esc(q.topic||"")} ${q.section?"• § "+esc(q.section):""}</div><div class="question">${esc(q.prompt)}</div>${(q.choices||[]).map((c,i)=>`<button class="choice" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${esc(c)}</button>`).join("")}<div id="feedback"></div>`;
+  currentChoiceOrder=(q.choices||[]).map((_,i)=>i);
+  for(let i=currentChoiceOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[currentChoiceOrder[i],currentChoiceOrder[j]]=[currentChoiceOrder[j],currentChoiceOrder[i]];}
+  const shownChoices=currentChoiceOrder.map(i=>q.choices[i]);
+  $("#quizRun").innerHTML=`<div class="eyebrow">${String(q.track||"PRACTICE").toUpperCase()} • QUESTION ${idx+1}</div><div class="bar"><span style="width:${Math.min(100,idx/Math.max(1,idx+1)*100)}%"></span></div><div class="muted">${esc(q.topic||"")} ${q.section?"• § "+esc(q.section):""}</div><div class="question">${esc(q.prompt)}</div>${shownChoices.map((c,i)=>`<button type="button" class="choice" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${esc(c)}</button>`).join("")}<div id="feedback"></div>`;
 }
 async function answerQuestion(n){
   if(quizBusy)return;
   const q=current[idx];
   if(!q)return;
+  const originalIndex=currentChoiceOrder[Number(n)];
+  if(!Number.isInteger(originalIndex))return;
   quizBusy=true;
   document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
   try{
     let correct=null,explanation="",correctAnswer="";
     if(quizLocalMode){
-      correct=Number(n)===Number(q.answer);
+      correct=Number(originalIndex)===Number(q.answer);
       explanation=q.explain||"";
       correctAnswer=q.choices?.[Number(q.answer)]||"";
     }else{
-      const result=await quizRequest({action:"answer",session_id:quizSessionId,question_id:q.id,selected_index:n});
+      const result=await quizRequest({action:"answer",session_id:quizSessionId,question_id:q.id,selected_index:originalIndex});
       correct=mode==="teach"?Boolean(result.correct):null;
       explanation=result.explanation||"";
       correctAnswer=result.correct_answer||"";
       if(result.completed){
-        answers.push({id:q.id,course_code:COURSE_PATH_TO_CODE[activeCourse],topic:q.topic||"",track:q.track||"",section:q.section||"",prompt:q.prompt,selected:n,correct,explain:mode==="teach"?explanation:"",answer:mode==="teach"?correctAnswer:"",date:new Date().toISOString()});
+        answers.push({id:q.id,course_code:COURSE_PATH_TO_CODE[activeCourse],topic:q.topic||"",track:q.track||"",section:q.section||"",prompt:q.prompt,selected:originalIndex,correct,explain:mode==="teach"?explanation:"",answer:mode==="teach"?correctAnswer:"",date:new Date().toISOString()});
         finishQuiz();
         return;
       }
@@ -158,12 +165,12 @@ async function answerQuestion(n){
       current.push(result.next_question);
     }
 
-    const record={id:q.id,course_code:COURSE_PATH_TO_CODE[activeCourse],topic:q.topic||"",track:q.track||"",section:q.section||"",prompt:q.prompt,selected:n,correct:mode==="teach"?correct:correct,explain:mode==="teach"?explanation:"",answer:mode==="teach"?correctAnswer:"",date:new Date().toISOString()};
+    const record={id:q.id,course_code:COURSE_PATH_TO_CODE[activeCourse],topic:q.topic||"",track:q.track||"",section:q.section||"",prompt:q.prompt,selected:originalIndex,correct:mode==="teach"?correct:correct,explain:mode==="teach"?explanation:"",answer:mode==="teach"?correctAnswer:"",date:new Date().toISOString()};
     answers.push(record);
 
     if(mode==="teach"){
       $("#feedback").innerHTML=`<div class="feedback"><b>${correct?"Correct.":"Review this one."}</b><p>${esc(explanation)}</p><p><b>Correct answer:</b> ${esc(correctAnswer)}</p><button class="primary" onclick="nextQuestion()">Continue</button></div>`;
-      document.querySelectorAll(".choice").forEach((b,i)=>{if(i===n)b.classList.add(correct?"correct":"wrong");if(String(q.choices[i])===String(correctAnswer))b.classList.add("correct");});
+      document.querySelectorAll(".choice").forEach((b,displayIndex)=>{const sourceIndex=currentChoiceOrder[displayIndex];if(displayIndex===Number(n))b.classList.add(correct?"correct":"wrong");if(quizLocalMode?sourceIndex===Number(q.answer):String(q.choices[sourceIndex])===String(correctAnswer))b.classList.add("correct");});
     }else{
       idx++;
       renderQuestion();
@@ -188,7 +195,7 @@ function finishQuiz(){
   }
   $("#quizRun").classList.add("hidden");$("#quizResults").classList.remove("hidden");renderDash();
 }
-function resetQuiz(){$("#quizSetup").classList.remove("hidden");$("#quizResults").classList.add("hidden");$("#quizRun").classList.add("hidden");quizSessionId="";current=[];answers=[];idx=0;}
+function resetQuiz(){$("#quizSetup").classList.remove("hidden");$("#quizResults").classList.add("hidden");$("#quizRun").classList.add("hidden");quizSessionId="";current=[];answers=[];idx=0;currentChoiceOrder=[];}
 function renderWeak(){let ts=Object.entries(stats()).sort((a,b)=>b[1].w-a[1].w);$("#weaknessStats").innerHTML=[[P.answers.length,"Total attempts"],[P.answers.filter(a=>!a.correct).length,"Incorrect answers"],[acc()+"%","Overall accuracy"],[P.sessions.length,"Completed drills"]].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");$("#weakTopics").innerHTML=ts.length?ts.map(([k,v])=>`<div class="log-row"><b>${esc(k)}</b><small>${v.w} wrong / ${v.n} attempted</small><div class="bar"><span style="width:${100*v.w/Math.max(1,v.n)}%"></span></div></div>`).join(""):'<div class="empty">No data yet.</div>';let wrong=P.answers.filter(a=>!a.correct).slice(-20).reverse();$("#mistakes").innerHTML=wrong.length?wrong.map(a=>`<div class="log-row"><b>${esc(a.topic)} ${a.section?"• § "+a.section:""}</b><small>${new Date(a.date).toLocaleString()}</small>${esc(a.prompt)}<small>Correct answer: ${esc(a.answer)}</small><small>${esc(a.explain)}</small></div>`).join(""):'<div class="empty">No mistakes recorded.</div>'}function clearHistory(){if(confirm("Clear all answer history and study sessions on this browser?")){P.answers=[];P.sessions=[];save();renderWeak();renderDash()}}const planItems=["Review 5 minimum-standards sections","Memorize 5 numbers or deadlines","Complete 10 grammar / usage questions","Complete 5 written-material questions","Review every missed question"];function renderPlan(){$("#planChecks").innerHTML=planItems.map((x,i)=>`<label class="checkrow"><input type="checkbox" id="plan${i}" ${P.plan[i]?"checked":""}>${x}</label>`).join("");$("#studyNotes").value=P.notes||"";$("#sessionHistory").innerHTML=P.sessions.slice(0,15).map(s=>`<div class="log-row">${new Date(s.date).toLocaleString()}<small>${esc(s.track)} • ${s.correct}/${s.count} correct</small></div>`).join("")||'<div class="empty">No completed sessions yet.</div>'}function savePlan(){planItems.forEach((x,i)=>P.plan[i]=$("#plan"+i).checked);save();alert("Today's checklist saved on this device.")}function saveNotes(){P.notes=$("#studyNotes").value;save();alert("Notes saved on this device.")}function exportProgress(){let b=new Blob([JSON.stringify(P,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="lvx-study-progress.json";a.click();URL.revokeObjectURL(a.href)}$("#exportBtn").onclick=exportProgress;$("#timeSearch").oninput=renderTimes;$("#timePart").onchange=renderTimes;$("#usageSearch").oninput=renderUsage;function applyCorrectionsNavigation(){const group=$("#correctionsNavGroup");if(group)group.classList.toggle("hidden",!ENROLLED_PATHS.length);}
 function init(){applyCorrectionsNavigation();renderLearning();renderDash();renderStandards();renderTimes();lessonCards(D.grammarLessons,"#grammarContent");renderUsage();lessonCards(D.punctuationLessons,"#punctuationContent");lessonCards(D.writingLessons,"#writtenContent");$("#streak").textContent="SECURE QUIZ CONNECTION READY"}init();
 window.addEventListener("lvx-enrollment-updated",applyCorrectionsNavigation);
